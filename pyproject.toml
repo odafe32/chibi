@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools==84.1.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "chibi-image-compressor"
+version = "0.1.0"
+description = "Hybrid image compressor focused on very small files with strong perceptual quality"
+requires-python = ">=3.11"
+dependencies = [
+  "pillow==13.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "mypy==2.4.1",
+  "pytest==9.1.1",
+  "ruff==0.17.7",
+]
+
+[project.scripts]
+chibi = "chibi_compressor.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+addopts = "-q"
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["B", "C4", "E", "F", "I", "RUF", "SIM", "UP"]
+
+[tool.mypy]
+mypy_path = "src"
+packages = ["chibi_compressor"]
+strict = true
